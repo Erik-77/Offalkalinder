@@ -1,0 +1,38 @@
+name: Fout melden
+description: Meld een probleem met de integratie, de kaart of een automatisering.
+title: "[Fout] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Iedereen kan deze melding lezen. Laat je kalenderlink, de 16 cijfers, adresgegevens en echte agenda-afspraken weg. Deel geen complete logbestanden of back-ups.
+  - type: input
+    id: versies
+    attributes:
+      label: Versies van Home Assistant Core en Ôffalkalinder
+      placeholder: "Bijvoorbeeld 2026.12.4 en 2.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: installatie
+    attributes:
+      label: Installatiemethode
+      options:
+        - Marketplace via GitHub-link
+        - Handmatig
+        - Anders of onbekend
+    validations:
+      required: true
+  - type: textarea
+    id: stappen
+    attributes:
+      label: Wat deed je en wat gebeurde er?
+      description: Beschrijf de stappen, het verwachte resultaat en het werkelijke resultaat. Noem bij een kaartprobleem ook de browser of app.
+    validations:
+      required: true
+  - type: textarea
+    id: melding
+    attributes:
+      label: Eventuele foutmelding
+      description: Deel alleen de relevante tekst nadat je persoonlijke gegevens hebt verwijderd.
+      render: text
