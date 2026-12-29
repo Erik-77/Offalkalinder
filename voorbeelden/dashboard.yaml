@@ -1,0 +1,4 @@
+type: custom:offalkalinder-kaart
+entity: calendar.afval_kalender
+status: sensor.afval_status
+update: sensor.afval_laatste_update

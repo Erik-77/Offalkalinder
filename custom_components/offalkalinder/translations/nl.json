@@ -1,0 +1,71 @@
+{
+  "title": "Ôffalkalinder",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ôffalkalinder",
+        "description": "Open offalkalinder.nl, kies Wanneer en vervolgens Zet in eigen agenda. Plak de persoonlijke HTTPS-link hieronder.",
+        "data": {
+          "url": "Persoonlijke kalenderlink"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Gebruik de volledige HTTPS-link van offalkalinder.nl met /ical/ en 16 cijfers.",
+      "invalid_calendar": "Het kalenderformaat wordt niet herkend.",
+      "empty": "De kalender bevat geen toekomstige ophaalmomenten.",
+      "cannot_connect": "Ophalen mislukt. Controleer de link en je internetverbinding."
+    },
+    "abort": {
+      "already_configured": "Deze kalender is al toegevoegd."
+    }
+  },
+  "entity": {
+    "calendar": {
+      "kalender": {
+        "name": "Kalender"
+      }
+    },
+    "sensor": {
+      "restafval": {
+        "name": "Restafval"
+      },
+      "gft": {
+        "name": "GFT"
+      },
+      "papier": {
+        "name": "Papier"
+      },
+      "kerstbomen": {
+        "name": "Kerstbomen"
+      },
+      "vandaag": {
+        "name": "Vandaag"
+      },
+      "morgen": {
+        "name": "Morgen"
+      },
+      "volgende": {
+        "name": "Volgende"
+      },
+      "datum": {
+        "name": "Datum"
+      },
+      "dagen": {
+        "name": "Dagen"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "live": "Actueel",
+          "cache": "Lokale kopie",
+          "expired": "Lokale kopie verlopen",
+          "empty": "Geen toekomstige datums"
+        }
+      },
+      "laatste_update": {
+        "name": "Laatste update"
+      }
+    }
+  }
+}

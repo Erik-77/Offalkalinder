@@ -1,0 +1,19 @@
+alias: Afval morgen om 19 uur
+description: Toont een melding in Home Assistant als er morgen een inzameling is.
+triggers:
+  - trigger: time
+    at: "19:00:00"
+conditions:
+  - condition: template
+    value_template: "{{ has_value('sensor.afval_morgen') and not is_state('sensor.afval_morgen', 'Geen') }}"
+actions:
+  - action: persistent_notification.create
+    data:
+      notification_id: afval_morgen
+      title: Morgen wordt er afval opgehaald
+      message: >-
+        {{ states('sensor.afval_morgen') }}.
+        {% if not is_state('sensor.afval_status', 'live') %}
+        Deze melding gebruikt een lokale kopie. Controleer de planning.
+        {% endif %}
+mode: single

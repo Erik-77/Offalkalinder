@@ -1,0 +1,19 @@
+{
+  "domain": "offalkalinder",
+  "name": "Ôffalkalinder",
+  "after_dependencies": [
+    "frontend"
+  ],
+  "codeowners": [
+    "@Erik-77"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/Erik-77/Offalkalinder#readme",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Erik-77/Offalkalinder/issues",
+  "requirements": [
+    "ical==14.3.1"
+  ],
+  "version": "2.1.0"
+}

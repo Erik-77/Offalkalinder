@@ -1,0 +1,21 @@
+alias: Afvalkalender via Remote Calendar
+description: Meldt alle ophaalmomenten van morgen in Home Assistant.
+triggers:
+  - trigger: time
+    at: "19:00:00"
+actions:
+  - action: calendar.get_events
+    target:
+      entity_id: calendar.afval
+    data:
+      start_date_time: "{{ (today_at('00:00') + timedelta(days=1)).isoformat() }}"
+      end_date_time: "{{ (today_at('00:00') + timedelta(days=2)).isoformat() }}"
+    response_variable: agenda
+  - condition: template
+    value_template: "{{ agenda['calendar.afval']['events'] | count > 0 }}"
+  - action: persistent_notification.create
+    data:
+      notification_id: afval_morgen
+      title: Morgen wordt er afval opgehaald
+      message: "{{ agenda['calendar.afval']['events'] | map(attribute='summary') | unique | join(', ') }}"
+mode: single

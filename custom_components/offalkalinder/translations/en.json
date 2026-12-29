@@ -1,0 +1,71 @@
+{
+  "title": "Ôffalkalinder",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ôffalkalinder",
+        "description": "Choose Wanneer, then Zet in eigen agenda on offalkalinder.nl and paste your personal HTTPS link below.",
+        "data": {
+          "url": "Personal subscription link"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Enter an HTTPS link to offalkalinder.nl with /ical/ and 16 digits.",
+      "invalid_calendar": "Unsupported calendar format.",
+      "empty": "No upcoming collections.",
+      "cannot_connect": "Failed to download. Check the URL and your connection."
+    },
+    "abort": {
+      "already_configured": "This calendar has already been added."
+    }
+  },
+  "entity": {
+    "calendar": {
+      "kalender": {
+        "name": "Calendar"
+      }
+    },
+    "sensor": {
+      "restafval": {
+        "name": "Residual waste"
+      },
+      "gft": {
+        "name": "Organic waste"
+      },
+      "papier": {
+        "name": "Paper"
+      },
+      "kerstbomen": {
+        "name": "Christmas trees"
+      },
+      "vandaag": {
+        "name": "Today"
+      },
+      "morgen": {
+        "name": "Tomorrow"
+      },
+      "volgende": {
+        "name": "Next collection"
+      },
+      "datum": {
+        "name": "Date"
+      },
+      "dagen": {
+        "name": "Days until collection"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "live": "Up to date",
+          "cache": "Cached",
+          "expired": "Cache expired",
+          "empty": "No upcoming dates"
+        }
+      },
+      "laatste_update": {
+        "name": "Last update"
+      }
+    }
+  }
+}

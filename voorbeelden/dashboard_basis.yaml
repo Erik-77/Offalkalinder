@@ -1,0 +1,31 @@
+type: vertical-stack
+cards:
+  - type: markdown
+    title: Afvalkalender
+    content: |-
+      {% set n = states('sensor.afval_dagen') | int(-1) %}
+      {% set status = states('sensor.afval_status') %}
+      {% if status in ['cache','expired'] %}
+      **Let op** · Laatst bekende planning. Controleer Ôffalkalinder.
+      {% endif %}
+      {% if n >= 0 %}
+      ## {{ states('sensor.afval_volgende') }}
+      {{ 'Vandaag' if n == 0 else 'Morgen' if n == 1 else 'Over ' ~ n ~ ' dagen' }} · {{ as_timestamp(states('sensor.afval_datum'), 0) | timestamp_custom('%d-%m-%Y', true) }}
+      {% else %}
+      Geen actuele planning beschikbaar.
+      {% endif %}
+  - type: entities
+    show_header_toggle: false
+    entities:
+      - entity: sensor.afval_gft
+        name: Groene container
+      - entity: sensor.afval_restafval
+        name: Grijze container
+      - entity: sensor.afval_papier
+        name: Oud papier
+      - entity: sensor.afval_kerstbomen
+        name: Kerstbomen
+      - entity: sensor.afval_status
+        name: Gegevens
+      - entity: sensor.afval_laatste_update
+        name: Laatst opgehaald
